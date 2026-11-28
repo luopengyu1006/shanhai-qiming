@@ -8,8 +8,10 @@ release/
 release-new/
 
 # 图标渲染中间产物（图标源文件 build/icon-source.svg、build/tray-source.svg 已提交）
+# build/icon.png 由 `npm run icons` 生成，npm run dist 会自动先跑（predist）
 build/icon.png
 build/tray.png
+build/logo-ui.png
 build/theme-preview/
 build/_fontcheck.html
 
