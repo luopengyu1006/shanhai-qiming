@@ -1,0 +1,54 @@
+name: 发布
+
+# 推 tag（vX.Y.Z）时自动在 Windows 上打包并创建 Release；
+# 也支持手动触发。
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: 打包 Windows 安装包
+    runs-on: windows-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 构建
+        run: npm run build
+
+      # 校验：主题对比度 / 图标字形 / 注册表中文编码 / 性能基准
+      # 注意：smoke.js 会真实写入注册表与启动文件夹，只在本地跑；
+      # CI 里跑清理类脚本意义不大，故不执行。
+      - name: 校验主题与图标
+        run: |
+          npx electron scripts/verify-themes.js
+          node scripts/check-icon-pixels.js
+          node scripts/verify-reg-encoding.js
+
+      - name: 打包
+        run: npx electron-builder --win nsis portable --publish never
+
+      - name: 上传产物
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.blockmap
+          draft: true
+          generate_release_notes: true
