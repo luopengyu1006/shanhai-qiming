@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="山海启明托盘图标">
+  <title>山海启明 · 托盘</title>
+  <defs>
+    <radialGradient id="sealGrad" cx="32%" cy="24%" r="115%">
+      <stop offset="0%" stop-color="#ff5540"/>
+      <stop offset="60%" stop-color="#e23b2b"/>
+      <stop offset="100%" stop-color="#a8291d"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 托盘图标说明：
+       缩到 16×16 时汉字会糊成一团，因此这里不放「启」字，
+       改用「启明」的本义图形 —— 朱砂方印 + 破晓之日轮，
+       在 16px 下依然是一个可辨识的「红印中一轮明日」。 -->
+  <g transform="translate(64 64) rotate(-4)">
+    <rect x="-58" y="-58" width="116" height="116" rx="16" ry="16" fill="#a8291d"/>
+    <rect x="-54" y="-54" width="108" height="108" rx="14" ry="14" fill="url(#sealGrad)"/>
+
+    <!-- 日轮：启明之星 -->
+    <circle cx="0" cy="-8" r="17" fill="#fffaf0"/>
+    <!-- 地平线：黎明将至 -->
+    <rect x="-34" y="16" width="68" height="7" rx="3.5" ry="3.5" fill="#fffaf0" opacity="0.95"/>
+    <!-- 光芒 -->
+    <rect x="-3" y="-42" width="6" height="13" rx="3" ry="3" fill="#fffaf0" opacity="0.9"/>
+    <rect x="-34" y="-33" width="13" height="6" rx="3" ry="3" fill="#fffaf0" opacity="0.75"
+          transform="rotate(-45 -27.5 -30)"/>
+    <rect x="21" y="-33" width="13" height="6" rx="3" ry="3" fill="#fffaf0" opacity="0.75"
+          transform="rotate(45 27.5 -30)"/>
+  </g>
+</svg>

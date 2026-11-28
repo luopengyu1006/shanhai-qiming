@@ -1,0 +1,21 @@
+# 默认按文本处理，自动处理行尾
+* text=auto eol=lf
+
+# 二进制文件
+*.png binary
+*.ico binary
+*.exe binary
+*.blockmap binary
+
+# 脚本保持 LF
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+
+# Windows 批处理用 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
