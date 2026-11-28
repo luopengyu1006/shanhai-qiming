@@ -10,7 +10,7 @@
     "build": "vite build && tsc -p tsconfig.electron.json",
     "start": "electron .",
     "icons": "electron scripts/render-icons.js && node scripts/check-icon-pixels.js",
-    "predist": "npm run icons",
+    "predist": "node scripts/ensure-icons.js",
     "dist": "npm run build && electron-builder --win nsis portable",
     "lint": "tsc --noEmit"
   },
